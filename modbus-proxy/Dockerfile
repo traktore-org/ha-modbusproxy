@@ -24,5 +24,5 @@ COPY rootfs /
 LABEL \
     org.opencontainers.image.title="Home Assistant App: modbus-proxy" \
     org.opencontainers.image.description="Connect several clients to one modbus device" \
-    org.opencontainers.image.source="https://github.com/Akulatraxas/ha-modbusproxy" \
+    org.opencontainers.image.source="https://github.com/traktore-org/ha-modbusproxy" \
     org.opencontainers.image.licenses="Apache License 2.0"

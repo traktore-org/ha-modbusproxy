@@ -114,7 +114,7 @@ Good to know:
 
 ## Help
 
-Questions and bugs: <https://github.com/Akulatraxas/ha-modbusproxy/issues>.
+Questions and bugs: <https://github.com/traktore-org/ha-modbusproxy/issues>.
 Add your options and the log of the app.
 
 ## Credits and license
