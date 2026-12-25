@@ -1,5 +1,5 @@
 {
-  "name": "Modbus Proxy Repository",
-  "url": "https://github.com/Akulatraxas/ha-modbusproxy",
-  "maintainer": "Julian Jost <julian@jost-online.eu>"
+  "name": "Modbus Proxy Repository (traktore-org)",
+  "url": "https://github.com/traktore-org/ha-modbusproxy",
+  "maintainer": "traktore-org"
 }
