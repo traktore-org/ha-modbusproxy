@@ -95,6 +95,13 @@ configuration:
         name: Priority
         description: >-
           Who is served first when several clients wait for the device.
+  allowed_clients:
+    name: Allowed clients
+    description: >-
+      Addresses and networks (for example 192.168.1.0/24) which may connect.
+      Everybody else is disconnected at once. Empty means everybody may
+      connect. Home Assistant on the same machine has the address of that
+      machine.
   stats_interval:
     name: Summary interval
     description: >-

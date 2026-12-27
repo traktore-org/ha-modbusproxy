@@ -13,7 +13,7 @@ RUN cd /srv && python3 -m venv venv
 # MODBUS_PROXY_SOURCE is anything pip can install: a release name, an archive
 # address or a folder inside the image. The default is one fixed commit of
 # the proxy with the cache and the options for slow devices.
-ARG MODBUS_PROXY_SOURCE="https://github.com/traktore-org/modbus-proxy/archive/d58005c1f2e11fb32c5d0109731e14d404231409.tar.gz"
+ARG MODBUS_PROXY_SOURCE="https://github.com/traktore-org/modbus-proxy/archive/30fb29bd3c25f10671c20955d449b31ca1e070ae.tar.gz"
 RUN cd /srv && source ./venv/bin/activate && \
     pip install "${MODBUS_PROXY_SOURCE}" PyYAML
 

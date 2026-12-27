@@ -2,6 +2,7 @@
 
 | Version | Change                                                      |
 | ------- | ----------------------------------------------------------- |
+| 1.2.1   | rejects what is not modbus, new option allowed_clients       |
 | 1.2.0   | cache, client priority, options for slow or silent devices   |
 | 1.1.0   | optional multi device support, old config keeps working     |
 | 1.0.19  | upodating build method according to migration process       |

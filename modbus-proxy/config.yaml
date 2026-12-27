@@ -1,6 +1,6 @@
 name: "modbus-proxy"
 description: "Proxy for Accessing modbus systems. Allows multiple client connections"
-version: "1.2.0"
+version: "1.2.1"
 slug: "modbus_proxy"
 arch:
   - aarch64
@@ -23,6 +23,7 @@ options:
   error_reply: false
   cache_ttl: 0
   clients: []
+  allowed_clients: []
   stats_interval: 0
   loglevel: "INFO"
 schema:
@@ -50,6 +51,8 @@ schema:
     - host: str
       cache_ttl: float(0,)?
       priority: list(high|normal|low)?
+  allowed_clients:
+    - str
   stats_interval: int(0,)?
   loglevel: list(INFO|DEBUG|ERROR)
 ports:

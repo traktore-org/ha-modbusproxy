@@ -39,6 +39,15 @@ if bashio::config.has_value 'clients'; then
     done
 fi
 
+# Addresses and networks which may connect, the same for every device
+ALLOWED_CLIENTS=""
+if bashio::config.has_value 'allowed_clients'; then
+    for i in $(bashio::config 'allowed_clients|keys'); do
+        ALLOWED_CLIENT=$(bashio::config "allowed_clients[${i}]")
+        ALLOWED_CLIENTS="${ALLOWED_CLIENTS}      - \"${ALLOWED_CLIENT}\""$'\n'
+    done
+fi
+
 echo "Preparing to run modbus-proxy"
 
 echo "devices:" > "${CONFIG_FILE}"
@@ -73,6 +82,10 @@ EOF
     if [ -n "${CLIENTS}" ]; then
         echo "    clients:" >> "${CONFIG_FILE}"
         printf '%s' "${CLIENTS}" >> "${CONFIG_FILE}"
+    fi
+    if [ -n "${ALLOWED_CLIENTS}" ]; then
+        echo "    allowed_clients:" >> "${CONFIG_FILE}"
+        printf '%s' "${ALLOWED_CLIENTS}" >> "${CONFIG_FILE}"
     fi
 }
 
