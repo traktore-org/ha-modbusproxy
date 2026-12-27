@@ -71,6 +71,9 @@ clients:                       # exceptions, by client address
   - host: 192.168.1.10
     cache_ttl: 0               # always asks the device
     priority: high             # is served before the others
+allowed_clients:               # nobody else may connect
+  - 192.168.1.10
+  - 192.168.1.0/28
 ```
 
 | Option | Default | Meaning |
@@ -83,6 +86,7 @@ clients:                       # exceptions, by client address
 | `request_delay` | `0` | Seconds between two requests to the device. |
 | `rewrite_transaction_id` | `true` | The proxy numbers the requests itself, so a late reply is never taken for the reply to a later request. |
 | `error_reply` | `false` | If the device does not answer, the client gets a modbus error (0x0B) and stays connected. If off, its connection is closed. |
+| `allowed_clients` | empty | Addresses and networks which may connect. Everybody else is disconnected at once. Empty: everybody may connect. |
 | `stats_interval` | `0` | Seconds between two summaries in the log. `0` is off. |
 
 Good to know:
@@ -102,6 +106,13 @@ Good to know:
 - **Huawei dongles** often ignore the first request on a new connection and
   need more than a minute after several new connections. Use
   `timeouts_before_reconnect: 3` and keep `attempts: 2`.
+- **Allowed clients.** List Home Assistant with the address of its machine.
+  A client which shows up with the internal address (see above) is refused
+  and gets in when it connects again. Do not list 172.30.32.1: every client
+  can have that address for a moment.
+- **Not modbus.** A browser, a port scanner or a health check on the modbus
+  port is disconnected and never reaches the device. The summary counts
+  these as rejected.
 - **Summary.** With `stats_interval` the log shows how many requests came in,
   how many were answered from the cache and how busy the device was.
 

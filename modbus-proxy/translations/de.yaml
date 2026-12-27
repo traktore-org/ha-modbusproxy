@@ -102,6 +102,13 @@ configuration:
         name: Vorrang
         description: >-
           Wer zuerst bedient wird, wenn mehrere Clients auf das Gerät warten.
+  allowed_clients:
+    name: Erlaubte Clients
+    description: >-
+      Adressen und Netze (zum Beispiel 192.168.1.0/24), die sich verbinden
+      dürfen. Alle anderen werden sofort getrennt. Leer heisst: jeder darf
+      sich verbinden. Home Assistant auf demselben Gerät hat die Adresse
+      dieses Geräts.
   stats_interval:
     name: Abstand der Zusammenfassung
     description: >-
